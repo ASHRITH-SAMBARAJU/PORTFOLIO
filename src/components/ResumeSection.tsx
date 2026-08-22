@@ -16,7 +16,7 @@ const ResumeSection = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Sambaraju_Ashrith_Resume.pdf"; // clean filename for user
+      a.download = "Ashrith_Sambaraju_Resume.pdf"; // clean filename for user
       document.body.appendChild(a);
       a.click();
       a.remove();
