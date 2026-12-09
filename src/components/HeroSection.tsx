@@ -29,7 +29,7 @@ const HeroSection = () => {
         >
         <div className="p-[4px] rounded-full bg-gradient-to-tr from-gray-900 via-gray-700 to-gray-900 shadow-xl">
         <img
-          src="/profile.png"
+          src="/profile.jpeg"
           alt="Ashrith Sambaraju"
           className="w-72 h-72 md:w-[18rem] md:h-[18rem] object-cover object-center rounded-full"
         />

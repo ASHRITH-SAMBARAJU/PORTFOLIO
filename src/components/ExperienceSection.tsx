@@ -1,29 +1,67 @@
 import { motion } from "framer-motion";
 
-const experiences = [
+type Project = {
+  title: string;
+  points: string[];
+  tech: string[];
+};
+
+type Experience = {
+  company: string;
+  role: string;
+  duration: string;
+  logo?: string;
+  projects?: Project[];
+  contributions?: string[];
+};
+
+const experiences: Experience[] = [
   {
-    company: "Bharat Smart Services",
-    role: "AI & ML Engineer",
+    company: "Bharat Smart Services (Coral Innovations Pvt Ltd)",
+    role: "AI / ML Engineer",
     duration: "September 2025 - Present",
     logo: "/logos/bss_logo.png",
-    contributions: [
-      "Built and deployed a production-scale smart meter manufacturer classification system using a PyTorch ResNet-18 model to classify meter images across nearly 150 classes with 94% classification accuracy, processing close to 8 million images monthly across Tata Power and Telangana DISCOM operations. Implemented an OpenCV-based image-quality validation pipeline to identify dark, blurred, glare-affected, and other low-quality images before inference. Integrated confidence-based prediction handling and Top-3 predictions to improve prediction reliability and flag uncertain inputs as unknown. Containerized and productionized the inference pipeline using Docker, AWS ECR, and AWS Lambda.",
-      "Built a production-scale unsupervised image clustering engine for grouping visually similar smart meter images without requiring labeled training data. Generated semantic image embeddings using DINOv2 (ViT-S/14) and performed efficient cosine-similarity search using FAISS for cluster assignment. Implemented adaptive centroid updates, multi-prototype cluster representations, shard-based index routing, and automated duplicate-cluster merging to support scalable and continuously evolving image collections. Deployed the system as a serverless AWS Lambda + API Gateway service with MongoDB Atlas for persistent cluster-state management.",
-      "Engineered a production-grade OCR pipeline for automated electricity bill extraction using Google Cloud Vision, deterministic parsing, and containerized AWS Lambda, supporting all DISCOMs and multiple bill formats across Telangana with 91% extraction accuracy. Built an insights engine for tariff classification, electricity consumption analysis, yearly loss estimation, and consumer savings forecasting.",
-      "Built Transformer Sentinel, an AI-based predictive maintenance system for power transformers (Hack-AP, PS-3), designed for Andhra Pradesh DISCOM scenarios, achieving 86% prediction accuracy with XGBoost, supported by a custom THI engine, SHAP explainability, and FastAPI-Streamlit delivery.",
-      "Developed an AI-driven electricity theft detection system using 5-second smart-meter data, combining hybrid anomaly modelling and spike/dip event analytics, achieving 83% detection accuracy. Built a full end-to-end pipeline with Isolation Forest, LSTM Autoencoder, rule-based cue extraction, and an interactive Streamlit dashboard for real-time monitoring, alerts, and forensic analysis.",
-      "Implemented a Streamlit-based data management dashboard with MongoDB GridFS for storing meter records, image handling, and automated PDF report generation.",
-    ],
-  },
-  {
-    company: "NextGen Edunet Foundation X EY",
-    role: "MERN Stack Intern",
-    duration: "March 2025 - April 2025",
-    logo: "/logos/ey_logo.png",
-    contributions: [
-      "Built a dynamic e-commerce web application using the MERN stack",
-      "Implemented user authentication and efficient product management",
-      "Focused on delivering a seamless and responsive user experience",
+    projects: [
+      {
+        title: "AI-Assisted MLOps Pipeline for Computer Vision Systems",
+        points: [
+          "Architected a modular MLOps platform supporting 5 computer vision projects using ResNet-18 and 2-/4-class YOLOv5n models.",
+          "Integrated Claude API and Optuna (TPE, MedianPruner) for AI-assisted hyperparameter search, protocol screening, automated tuning and baseline comparison.",
+          "Built a custom experiment-management system with resumable training, checkpoint recovery, persistent Optuna studies, trial reporting and GPU/CPU/RAM monitoring.",
+          "Developed a React + TypeScript dashboard with FastAPI for live HPO monitoring, experiment analytics, model comparisons and dataset integrity checks, including deduplication and cross-split leakage detection.",
+        ],
+        tech: ["Python", "PyTorch", "YOLOv5n", "Optuna", "Claude API", "FastAPI", "React", "TypeScript", "SQLite", "Pandas", "NumPy", "NVIDIA-SMI", "psutil"],
+      },
+      {
+        title: "Production-Scale Smart Meter Make Classification System",
+        points: [
+          "Architected and deployed a production-scale meter classification system supporting nearly 200 fine-grained meter-make classes across Tata Power, Telangana DISCOMs and the entire Bihar distribution network.",
+          "Developed a PyTorch ResNet-18 classifier, achieving approximately 94% classification accuracy across supported meter-make classes.",
+          "Implemented OpenCV-based image-quality checks to identify dark, blurred, glare-affected and low-quality meter images before model inference.",
+          "Productionized containerized inference using Docker, AWS ECR and AWS Lambda, delivering automated Top-3 meter-make predictions and supporting workflows at approximately 25 million-consumer scale monthly.",
+        ],
+        tech: ["Python", "PyTorch", "ResNet-18", "OpenCV", "Docker", "AWS Lambda", "AWS ECR", "AWS S3"],
+      },
+      {
+        title: "AI-Powered Electricity Bill OCR & Insights Engine",
+        points: [
+          "Engineered an automated electricity-bill extraction pipeline using Google Cloud Vision OCR and deterministic parsing, processing 3,000+ bills monthly across Telangana DISCOMs.",
+          "Implemented structured extraction of consumer details, meter numbers, readings, units, bill amounts and tariff information across diverse LT/HT bill formats.",
+          "Achieved approximately 94% field-level extraction accuracy across key electricity-bill attributes through OCR and deterministic parsing.",
+          "Developed a consumer insights engine for CMD, RMD and PF analysis, consumption patterns, excess-unit detection, yearly loss estimation and potential savings; deployed the pipeline using containerized AWS Lambda.",
+        ],
+        tech: ["Python", "Google Cloud Vision API", "Docker", "AWS Lambda", "JSON", "Pandas"],
+      },
+      {
+        title: "Unsupervised Meter Image Clustering Engine",
+        points: [
+          "Developed an unsupervised meter image clustering engine using DINOv2 (ViT-S/14) embeddings and FAISS cosine-similarity search to group visually similar meter images without labelled training data.",
+          "Implemented adaptive centroid updates and multi-prototype cluster representations to capture visual variations and improve cluster representation.",
+          "Engineered shard-based index routing and automated duplicate-cluster merging for scalable similarity search and consistent cluster management.",
+          "Deployed a serverless clustering service using AWS Lambda and API Gateway, with MongoDB Atlas for persistent cluster-state management.",
+        ],
+        tech: ["Python", "PyTorch", "DINOv2", "FAISS", "NumPy", "AWS Lambda", "AWS API Gateway", "MongoDB Atlas"],
+      },
     ],
   },
   {
@@ -76,11 +114,38 @@ const ExperienceSection = () => {
                 <p>{exp.duration}</p>
               </div>
 
-              <ul className="list-disc pl-5 space-y-3 text-gray-300">
-                {exp.contributions.map((contribution, i) => (
-                  <li key={i}>{contribution}</li>
-                ))}
-              </ul>
+              {exp.projects && (
+                <div className="space-y-8">
+                  {exp.projects.map((project, i) => (
+                    <div key={i} className="border-l-2 border-white/20 pl-5">
+                      <h4 className="text-xl font-semibold text-white mb-3">{project.title}</h4>
+                      <ul className="list-disc pl-5 space-y-2 text-gray-300">
+                        {project.points.map((point, j) => (
+                          <li key={j}>{point}</li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {project.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/10 text-gray-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {exp.contributions && (
+                <ul className="list-disc pl-5 space-y-3 text-gray-300">
+                  {exp.contributions.map((contribution, i) => (
+                    <li key={i}>{contribution}</li>
+                  ))}
+                </ul>
+              )}
             </motion.div>
           ))}
         </div>
