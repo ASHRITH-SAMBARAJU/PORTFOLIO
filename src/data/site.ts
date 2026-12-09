@@ -247,6 +247,7 @@ export const certificates: { title: string; issuer: string; file: string }[] = [
   { title: "ANN Workshop", issuer: "College workshop", file: "ANN WORKSHOP.pdf" },
 ];
 
-// `#zoom=75` asks the browser's PDF viewer (Chrome, Edge, Firefox) to open at 75%
-// instead of its default fit-to-width, which blows the landscape certificates up.
-export const certificateHref = (file: string) => `/certificates/${encodeURI(file)}#zoom=75`;
+// `#view=Fit` asks the browser's PDF viewer to fit the whole page in the window.
+// A fixed zoom can't work: page sizes range from A4 up to ~7× A4 (IIITH X SWECHA.pdf),
+// so that one stays zoomed in even at 25%.
+export const certificateHref = (file: string) => `/certificates/${encodeURI(file)}#view=Fit`;
