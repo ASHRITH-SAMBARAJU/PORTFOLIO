@@ -10,7 +10,7 @@ const ProjectCard = ({ project, index }: { project: WorkProject; index: number }
   const [first, ...rest] = project.points;
 
   return (
-    <article data-replay={project.visual ? 2400 : undefined} className="spot panel panel-hover flex w-full flex-col p-5 sm:p-6">
+    <article className="spot panel panel-hover flex w-full flex-col p-5 sm:p-6">
       {project.visual && <WorkVisual kind={project.visual} />}
       <div className="mb-4 flex items-start justify-between gap-4">
         <span className="font-mono text-xs text-signal">{String(index + 1).padStart(2, "0")}</span>

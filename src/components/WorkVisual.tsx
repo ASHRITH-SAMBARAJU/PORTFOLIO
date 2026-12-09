@@ -182,12 +182,14 @@ const VISUALS: Record<VisualKind, () => JSX.Element> = { hpo: Hpo, classify: Cla
 
 const WorkVisual = ({ kind }: { kind: VisualKind }) => {
   const [ref, on] = useInViewOnce<HTMLDivElement>();
-  // Replays when the surrounding card (its [data-replay] zone) is hovered or tapped.
+  // Replays when the illustration itself is hovered or tapped (not the whole card,
+  // so reading the card's text doesn't trigger it).
   useReplay(ref, (el) => on && restartViz(el));
   const Visual = VISUALS[kind];
   return (
     <div
       ref={ref}
+      data-replay="2400"
       className={`viz relative mb-5 h-[132px] overflow-hidden rounded-xl border border-white/[0.06] bg-ink/60 ${on ? "is-on" : ""}`}
       aria-hidden
     >

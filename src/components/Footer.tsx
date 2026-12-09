@@ -6,7 +6,8 @@ const Footer = () => (
   <footer className="border-t border-white/[0.06] py-10">
     <Container className="flex flex-col items-center justify-between gap-5 text-sm text-zinc-500 sm:flex-row">
       <p>
-        © {new Date().getFullYear()} {profile.name} · {profile.role}, {profile.location}
+        {/* The prerendered year can go stale before the next deploy; let the client's year win without a hydration error. */}
+        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name} · {profile.role}, {profile.location}
       </p>
       <div className="flex items-center gap-5">
         <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-200">

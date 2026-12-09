@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navItems, RESUME_PATH } from "@/data/site";
@@ -17,14 +17,15 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Highlight the section currently in the middle of the viewport.
+  // Highlight the section currently in the middle of the viewport. The hero (#top) and
+  // unlisted sections (e.g. #process) are observed too, so the highlight clears when
+  // you're somewhere that has no nav link instead of sticking on the last one.
   useEffect(() => {
-    const sections = navItems
-      .map((n) => document.getElementById(n.id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    const ids = new Set(navItems.map((n) => n.id));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("#top, main section[id]"));
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+        entries.forEach((e) => e.isIntersecting && setActive(ids.has(e.target.id) ? e.target.id : ""));
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -32,8 +33,30 @@ const Navbar = () => {
     return () => io.disconnect();
   }, []);
 
+  // Mobile menu: lock page scroll while open, close on Escape or when the viewport
+  // grows past the md breakpoint (where the menu is hidden), and manage focus.
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onWide = () => mq.matches && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    mq.addEventListener("change", onWide);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      mq.removeEventListener("change", onWide);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
@@ -66,6 +89,7 @@ const Navbar = () => {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
                 className={`relative rounded-lg px-3 py-2 text-sm transition-colors ${
                   active === item.id ? "text-zinc-50" : "text-zinc-400 hover:text-zinc-100"
                 }`}
@@ -89,9 +113,11 @@ const Navbar = () => {
             Resume <ArrowUpRight className="h-4 w-4" />
           </a>
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-zinc-200 md:hidden"
+            aria-controls="mobile-menu"
+            className="-mr-1.5 grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-zinc-200 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -101,17 +127,19 @@ const Navbar = () => {
       </nav>
 
       {open && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-ink/95 p-3 backdrop-blur-xl md:hidden">
+        <div id="mobile-menu" ref={panelRef} className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-ink/95 p-3 backdrop-blur-xl md:hidden">
           <ul className="flex flex-col">
-            {navItems.map((item, i) => (
+            {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-4 py-3.5 text-zinc-200 hover:bg-white/5"
+                  aria-current={active === item.id ? "location" : undefined}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white/5 ${
+                    active === item.id ? "text-signal" : "text-zinc-200"
+                  }`}
                 >
                   {item.label}
-                  <span className="font-mono text-xs text-zinc-600">0{i + 1}</span>
                 </a>
               </li>
             ))}

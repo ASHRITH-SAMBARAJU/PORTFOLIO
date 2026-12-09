@@ -1,33 +1,39 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { Container } from "./lab";
 import CountUp from "./CountUp";
 import NeuralField from "./NeuralField";
 import { links, profile, RESUME_PATH, skills, stats } from "@/data/site";
 import { restartAnimations, useReplay } from "@/hooks/useReplay";
+import { prefersReducedMotion } from "@/hooks/useInViewOnce";
 
+/**
+ * All phrases are stacked in one grid cell and stay mounted: the box is sized to the
+ * longest phrase (no layout jump), the outgoing and incoming phrases cross at the same
+ * time (never a blank gap), and nothing remounts (no late LCP candidates).
+ * Under reduced motion it stays on the first phrase.
+ */
 const RotatingText = ({ words }: { words: string[] }) => {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % words.length), 2600);
+    if (prefersReducedMotion()) return;
+    const t = setInterval(() => setI((n) => (n + 1) % words.length), 3600);
     return () => clearInterval(t);
   }, [words.length]);
 
+  const prev = (i - 1 + words.length) % words.length;
   return (
-    <span className="relative inline-flex h-[1.25em] overflow-hidden align-bottom">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={words[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="whitespace-nowrap text-signal"
+    <span className="relative inline-grid overflow-hidden align-bottom text-signal">
+      {words.map((w, k) => (
+        <span
+          key={w}
+          aria-hidden={k !== i || undefined}
+          data-state={k === i ? "in" : k === prev ? "out" : "wait"}
+          className="rotator-word col-start-1 row-start-1 whitespace-nowrap"
         >
-          {words[i]}
-        </motion.span>
-      </AnimatePresence>
+          {w}
+        </span>
+      ))}
     </span>
   );
 };
@@ -74,15 +80,13 @@ const HeroSection = () => (
             style={{ animationDelay: "0ms" }}
             className="hero-in mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2.5 pr-3.5 font-mono text-xs text-zinc-300"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
-            </span>
+            <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_8px_rgb(190_242_100/0.7)]" aria-hidden />
             {profile.role} @ {profile.company}
           </div>
 
-          {/* Hero uses CSS (not JS) entrance animations so the prerendered HTML paints before hydration */}
-          <h1 style={{ animationDelay: "50ms" }} className="hero-in font-display text-[clamp(2.9rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-tight text-zinc-50"
+          {/* Hero uses CSS (not JS) entrance animations so the prerendered HTML paints before hydration.
+              The large blocks use .hero-rise (no fade) so they're visible from the first paint and count for LCP. */}
+          <h1 style={{ animationDelay: "50ms" }} className="hero-rise font-display text-[clamp(2.9rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-tight text-zinc-50"
           >
             Ashrith
             <br />
@@ -91,14 +95,14 @@ const HeroSection = () => (
 
           <p
             style={{ animationDelay: "150ms" }}
-            className="hero-in mt-7 font-display text-xl text-zinc-300 sm:text-2xl md:text-[1.7rem]"
+            className="hero-rise mt-7 font-display text-xl text-zinc-300 sm:text-2xl md:text-[1.7rem]"
           >
             I build <RotatingText words={profile.rotating} />
           </p>
 
           <p
             style={{ animationDelay: "220ms" }}
-            className="hero-in mt-5 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg"
+            className="hero-rise mt-5 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg"
           >
             {profile.summary}
           </p>
@@ -107,20 +111,24 @@ const HeroSection = () => (
             style={{ animationDelay: "300ms" }}
             className="hero-in mt-9 flex flex-wrap items-center gap-3"
           >
-            <a
-              href="#experience"
-              className="inline-flex items-center gap-2 rounded-xl bg-signal px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-signal-dim"
-            >
-              See my work <ArrowDown className="h-4 w-4" />
-            </a>
-            <a
-              href={RESUME_PATH}
-              download="Ashrith_Sambaraju_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/5"
-            >
-              <Download className="h-4 w-4" /> Download resume
-            </a>
-            <div className="ml-1 flex items-center gap-1">
+            {/* On phones the two buttons share one full-width row and the icons sit below. */}
+            <div className="flex w-full gap-3 sm:w-auto">
+              <a
+                href="#experience"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-signal px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-signal-dim sm:flex-none sm:px-5"
+              >
+                See my work <ArrowDown className="h-4 w-4" />
+              </a>
+              <a
+                href={RESUME_PATH}
+                download="Ashrith_Sambaraju_Resume.pdf"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/30 hover:bg-white/5 sm:flex-none sm:px-5"
+              >
+                <Download className="h-4 w-4" /> <span className="sm:hidden">Resume</span>
+                <span className="hidden sm:inline">Download resume</span>
+              </a>
+            </div>
+            <div className="-ml-2.5 flex items-center gap-1 sm:ml-1">
               {socials.map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -138,7 +146,7 @@ const HeroSection = () => (
         </div>
 
         {/* Portrait framed like a detection result */}
-        <figure style={{ animationDelay: "100ms" }} className="hero-in relative mx-auto w-full max-w-[380px]"
+        <figure style={{ animationDelay: "100ms" }} className="hero-rise relative mx-auto w-full max-w-[300px] sm:max-w-[380px]"
         >
           <div data-replay="3000" className="panel relative overflow-hidden p-2">
             <div className="flex items-center justify-between px-2 pb-2 pt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
@@ -189,7 +197,7 @@ const HeroSection = () => (
         className="hero-in mt-20 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] lg:grid-cols-4"
       >
         {stats.map((s) => (
-          <div key={s.label} data-replay="1500" className="spot bg-ink p-5 transition-colors hover:bg-panel sm:p-7">
+          <div key={s.label} className="spot bg-ink p-5 transition-colors hover:bg-panel sm:p-7">
             <dt className="sr-only">{s.label}</dt>
             <dd>
               <span className="block font-display text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">

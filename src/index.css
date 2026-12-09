@@ -80,6 +80,16 @@
   }
 }
 
+/* Transform-only entrance: the element is visible from the first paint (good for LCP). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes scan {
   from {
     transform: translateY(-100%);
@@ -89,21 +99,6 @@
     opacity: 1;
   }
   to {
-    transform: translateY(560%);
-    opacity: 0;
-  }
-}
-
-@keyframes scan-idle {
-  0%,
-  70% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  72% {
-    opacity: 0.5;
-  }
-  100% {
     transform: translateY(560%);
     opacity: 0;
   }
@@ -151,11 +146,30 @@
   .hero-in {
     animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .hero-rise {
+    animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-  /* Hero portrait: a scan sweeps down, then the detection box snaps on. */
+  /* Rotating hero phrase: the outgoing and incoming phrases cross at the same time. */
+  .rotator-word {
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease;
+  }
+  .rotator-word[data-state="out"] {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  .rotator-word[data-state="wait"] {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: none; /* jump back below without sweeping across */
+  }
+
+  /* Hero portrait: a scan sweeps down once, then the detection box snaps on (hover replays it). */
   .scan-line {
     background: linear-gradient(to bottom, transparent, rgb(190 242 100 / 0.16) 85%, rgb(190 242 100 / 0.7) 100%);
-    animation: scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both, scan-idle 6s linear 2.6s infinite;
+    animation: scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both;
   }
   .detect-box {
     animation: detect 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
@@ -253,7 +267,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero-in,
+    .hero-rise,
     .animate-ping,
+    .animate-pulse,
     .scan-line,
     .detect-box,
     .marquee-track,
@@ -261,8 +277,12 @@
     .caret::after {
       animation: none;
     }
-    .scan-line {
-      opacity: 0;
+    .scan-line,
+    .flow-dot {
+      display: none;
+    }
+    .rotator-word {
+      transition: none;
     }
     .viz [data-step],
     .viz [data-bar],

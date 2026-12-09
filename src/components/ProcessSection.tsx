@@ -65,10 +65,9 @@ const accPath = curve((t) => 140 - 108 * (1 - Math.exp(-3.6 * t)) + Math.cos(t *
 
 const ProcessSection = () => {
   const [ref, on] = useInViewOnce<HTMLDivElement>();
-  // The log and the chart each replay on their own when hovered or tapped.
-  const logRef = useRef<HTMLDivElement>(null);
+  // The chart redraws when hovered or tapped. The log plays once: blanking text while
+  // someone is reading it is more annoying than delightful.
   const chartRef = useRef<HTMLDivElement>(null);
-  useReplay(logRef, (el) => on && restartViz(el));
   useReplay(chartRef, (el) => on && restartViz(el));
 
   return (
@@ -128,7 +127,7 @@ const ProcessSection = () => {
 
         {/* Run log + metrics */}
         <div ref={ref} className={`viz mt-6 grid gap-4 lg:grid-cols-[1.25fr_1fr] ${on ? "is-on" : ""}`}>
-          <div ref={logRef} data-replay="3800" className="panel overflow-hidden">
+          <div className="panel overflow-hidden">
             <div className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />

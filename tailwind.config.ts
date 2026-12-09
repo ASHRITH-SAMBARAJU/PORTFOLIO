@@ -24,6 +24,9 @@ export default {
         mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
       },
       colors: {
+        // Lift the two dimmest greys so small text meets WCAG AA (4.5:1) on ink and panel:
+        // 500 → 5.9:1 / 5.6:1, 600 → 4.9:1 / 4.7:1. Still below zinc-400 so hierarchy holds.
+        zinc: { 500: "#8a8a94", 600: "#7c7c86" },
         ink: "#07080A",
         panel: "#0C0E11",
         signal: {
