@@ -1,33 +1,32 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Analytics } from "@vercel/analytics/react";
-
+import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import Layout from "./components/Layout";
-import ExperienceSection from "./components/ExperienceSection"; // ✅ Import your ProfExp component
+import { useReplayTriggers } from "./hooks/useReplay";
 
-const queryClient = new QueryClient();
+// One pointer listener drives the cursor glow on every `.spot` card.
+const useSpotlight = () => {
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.(".spot") as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+};
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Layout>
-      </BrowserRouter>
-      <Analytics />
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+// Shared by the browser entry (main.tsx) and the build-time prerender (entry-server.tsx).
+const App = () => {
+  useSpotlight();
+  useReplayTriggers();
+  return (
+    <MotionConfig reducedMotion="user">
+      <Index />
+    </MotionConfig>
+  );
+};
 
 export default App;

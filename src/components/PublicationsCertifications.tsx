@@ -1,130 +1,77 @@
-import { motion } from "framer-motion";
+import { ArrowUpRight, BookOpen, FileText } from "lucide-react";
+import { Container, Reveal, SectionHeader } from "./lab";
+import { certificateHref, certificates, publication } from "@/data/site";
 
-type Publication = {
-  title: string;
-  venue: string;
-  description?: string;
-  link?: string; // external URL
-  file?: string; // local file in /public/certificates
-};
+const PublicationsCertifications = () => (
+  <section id="research" className="border-t border-white/[0.06] py-24 md:py-32">
+    <Container>
+      <SectionHeader index="06" label="research & credentials" title="Published work and certifications." />
 
-type Certificate = {
-  title: string;
-  issuer: string;
-  link?: string; // external URL
-  file?: string; // local file in /public/certificates
-};
-
-const publications: Publication[] = [
-  {
-    title:
-      'Lead Author – "Automated Brain Tumor Classification Using Hybrid Deep Learning Models"',
-    venue:
-      "Published in IRJAEH (International Research Journal of Advanced Engineering Hub)",
-    link: "https://irjaeh.com/index.php/journal/article/view/819", // ✅ Opens in browser
-  },
-];
-
-const certificates: Certificate[] = [
-  { title: "AWS Essentials: A Complete Beginner's Guide", issuer: "Udemy", file: "AWS - UDEMY.pdf" },
-  { title: "ICSEM Conference", issuer: "International Conference on Advancement in Science, Engineering and Management", file: "ICSEM CONFERENCE.pdf" },
-  { title: "MERN Internship", issuer: "EY X Edunet Foundation", file: "NEXTGEN x EY.pdf" },
-  { title: "AI Developer Internship", issuer: "IIIT-H x Swecha", file: "IIITH X SWECHA.pdf" },
-  { title: "AI Bootcamp", issuer: "IIIT-H x Swecha", file: "SWECHA BOOTCAMP.pdf" },
-  { title: "Forage Developer Job Simulation", issuer: "Accenture", file: "FORAGE ACCENTURE.pdf" },
-  { title: "Natural Language Processing", issuer: "Great Learning", file: "NLP.pdf" },
-  { title: "Robo Code Hackathon", issuer: "College Hackathon", file: "ROBO CODE HACKATHON.pdf" },
-  { title: "ANN Workshop", issuer: "College Workshop", file: "ANN WORKSHOP.pdf" },
-  { title: "Introduction to CyberSecurity", issuer: "Cisco", file: "CISCO.pdf" },
-];
-
-// Get proper href (if file, point to /certificates folder)
-const hrefFor = (x: { link?: string; file?: string }) =>
-  x.link ? x.link : x.file ? `/certificates/${x.file}` : undefined;
-
-const PublicationsCertifications = () => {
-  return (
-    <section className="py-28 bg-gradient-to-br from-black via-gray-900 to-black text-white">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section Title */}
-        <div className="text-center mb-12">
-          <h2 className="text-5xl md:text-6xl font-extrabold">Publications &amp; Certifications</h2>
-          <div className="h-1 w-32 bg-white mx-auto mt-4 rounded-full" />
-        </div>
-
-        {/* Publications Block */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 shadow-xl mb-12"
-        >
-          <h3 className="text-xl font-bold tracking-wide text-center">PUBLICATIONS</h3>
-          {publications.map((p, i) => {
-            const href = hrefFor(p);
-            return (
-              <div key={i} className="mt-6 text-center">
-                <p className="font-semibold">{p.title}</p>
-                <p className="text-sm text-gray-400 mt-1">{p.venue}</p>
-                {p.description && (
-                  <p className="text-sm text-gray-400 mt-1">{p.description}</p>
-                )}
-                  {href && (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block mt-4 px-5 py-2 rounded-full bg-white text-black border border-black text-sm font-medium hover:bg-gray-200 transition"
-    >
-      View Publication
-    </a>
-  )}
-
-              </div>
-            );
-          })}
-        </motion.div>
-
-        {/* Certificates Block */}
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8">
-          <h3 className="text-2xl font-extrabold text-center mb-6">CERTIFICATES</h3>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {certificates.map((c, i) => {
-              const href = hrefFor(c);
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.03 }}
-                  className="bg-white text-black rounded-2xl p-5 md:p-6 shadow hover:shadow-2xl transition flex flex-col"
+      <Reveal>
+        <article className="panel relative overflow-hidden p-6 sm:p-10">
+          <div
+            className="bg-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top_right,#000,transparent_65%)]"
+            aria-hidden
+          />
+          <div className="relative grid gap-8 md:grid-cols-[auto_1fr] md:gap-10">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-signal/30 bg-signal/[0.08] text-signal">
+              <BookOpen className="h-6 w-6" />
+            </span>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-signal">
+                {publication.role} · {publication.year}
+              </p>
+              <h3 className="mt-3 max-w-3xl font-display text-2xl font-semibold leading-snug text-zinc-50 md:text-3xl">
+                {publication.title}
+              </h3>
+              <p className="mt-3 text-zinc-400">{publication.venue}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={publication.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-signal-dim"
                 >
-                  <div className="flex-grow">
-                    <h4 className="text-base md:text-lg font-semibold leading-snug">{c.title}</h4>
-                    <p className="text-xs md:text-sm text-gray-600 mt-1">{c.issuer}</p>
-                  </div>
-                  {href && (
-                    <div className="mt-5">
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block px-4 py-2 rounded-full bg-black text-white text-xs md:text-sm font-medium hover:bg-gray-800 transition"
-                      >
-                        View Certificate
-                      </a>
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
+                  Read the paper <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={`https://doi.org/${publication.doi}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100"
+                >
+                  DOI: {publication.doi}
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+        </article>
+      </Reveal>
+
+      <Reveal className="mt-14">
+        <h3 className="label mb-5">certificates · {certificates.length}</h3>
+        <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-2">
+          {certificates.map((c) => (
+            <li key={c.file} className="bg-ink">
+              <a
+                href={certificateHref(c.file)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.03]"
+              >
+                <FileText className="h-4 w-4 shrink-0 text-zinc-600 transition-colors group-hover:text-signal" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium text-zinc-200">{c.title}</span>
+                  <span className="block truncate text-sm text-zinc-500">{c.issuer}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-200" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </Container>
+  </section>
+);
 
 export default PublicationsCertifications;

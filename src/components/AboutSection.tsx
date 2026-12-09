@@ -1,82 +1,47 @@
-import { motion } from "framer-motion";
+import { Container, Reveal, SectionHeader } from "./lab";
+import { about } from "@/data/site";
 
-const AboutSection = () => {
-  return (
-    <section
-      id="about"
-      className="py-28 bg-gradient-to-br from-black via-gray-900 to-black text-white"
-    >
-      <div className="max-w-6xl mx-auto rounded-3xl bg-white text-black shadow-xl px-8 md:px-10 py-16">
-        {/* Header */}
-        <div className="text-center mb-14">
-          <h2 className="text-4xl md:text-5xl font-bold">About Me</h2>
-          <p className="mt-3 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-            Blending AI innovation to solve real-world problems.
-          </p>
-          <div className="h-1 w-24 bg-black mx-auto mt-4 rounded-full" />
-        </div>
+const AboutSection = () => (
+  <section id="about" className="py-24 md:py-32">
+    <Container>
+      <SectionHeader
+        index="01"
+        label="about"
+        title={
+          <>
+            Building ML systems that <span className="text-signal">ship</span>, not just notebooks.
+          </>
+        }
+      />
 
-        {/* Content */}
-        <div className="grid md:grid-cols-2 gap-12 md:gap-14 items-stretch">
-          {/* Bio */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <div className="space-y-6 leading-relaxed text-gray-700 text-justify">
-              <p>
-                Hey! I’m <span className="font-semibold">Ashrith Sambaraju</span> - An
-                aspiring Software Developer specializing in Artificial Intelligence and
-                Machine Learning, with a good foundation in data structures, algorithms,
-                and front-end development.
-              </p>
-              <p>
-                I’m passionate about building AI-powered solutions that connect smart
-                technologies with real-world usability. I enjoy collaborating in teams,
-                turning innovative ideas into impactful solutions, and constantly growing
-                my technical craft.
-              </p>
-              <p>
-                Whether it’s contributing to meaningful projects or exploring new
-                challenges, I’m always eager to make a difference through technology.
-              </p>
-              <p>
-                Beyond tech, I unwind through sports, gaming, and on rare occasions
-                diving into a good book. I believe in balancing curiosity and creativity,
-                both in and out of code.
-              </p>
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <Reveal className="space-y-5 text-base leading-relaxed text-zinc-300 md:text-lg">
+          {about.paragraphs.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <div className="panel overflow-hidden">
+            <div className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+              <span className="h-2.5 w-2.5 rounded-full bg-signal/70" />
+              <span className="ml-2 font-mono text-xs text-zinc-500">profile.yaml</span>
             </div>
-          </motion.div>
-
-          {/* Dark Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center"
-          >
-            <div className="bg-[#0f172a] text-white rounded-3xl border border-white/10 shadow-lg p-8 md:p-10 w-full h-full min-h-[260px] flex flex-col justify-center text-center">
-              <img
-                src="/preview.png"
-                alt="Ashrith Sambaraju Logo"
-                className="w-28 h-28 mx-auto mb-5 rounded-full object-contain bg-white border-4 border-white shadow"
-              />
-              <h3 className="text-lg md:text-xl font-semibold">
-                Transforming ideas into impact, one project at a time.
-              </h3>
-              <p className="text-sm text-gray-300 mt-3 max-w-md mx-auto">
-                Passionate about blending AI, software, and design to solve real-world
-                problems.
-              </p>
-            </div>
-          </motion.div>
-        </div>
+            <dl className="divide-y divide-white/[0.06] font-mono text-[13px]">
+              {about.facts.map((f) => (
+                <div key={f.k} className="grid grid-cols-[7.5rem_1fr] gap-3 px-4 py-3">
+                  <dt className="text-zinc-500">{f.k}:</dt>
+                  <dd className="text-zinc-200">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Reveal>
       </div>
-    </section>
-  );
-};
+    </Container>
+  </section>
+);
 
 export default AboutSection;

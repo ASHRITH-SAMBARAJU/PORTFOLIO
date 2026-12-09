@@ -1,177 +1,153 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Github, Linkedin, Mail, Send, MapPin, Phone } from "lucide-react";
-import { motion } from "framer-motion";
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, Check, Github, Linkedin, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { Container, Reveal, SectionHeader } from "./lab";
+import { links, profile } from "@/data/site";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+const FORM_ENDPOINT = "https://formspree.io/f/xqablgep";
+
+const fieldClass =
+  "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[15px] text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-signal/60 focus:outline-none focus:ring-0";
+
+type Status = "idle" | "sending" | "sent" | "error";
 
 const ContactSection = () => {
+  const [status, setStatus] = useState<Status>("idle");
+
+  // Submit in the background so visitors stay on the page; falls back to a normal
+  // form POST if JavaScript is unavailable.
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const channels = [
+    { href: links.email, label: "Email", value: profile.email, Icon: Mail },
+    { href: links.linkedin, label: "LinkedIn", value: "in/ashrith-sambaraju", Icon: Linkedin },
+    { href: links.github, label: "GitHub", value: "ASHRITH-SAMBARAJU", Icon: Github },
+  ];
+
   return (
-    <section
-      id="contact"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-black via-gray-900 to-black text-white"
-    >
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          className="text-center mb-20"
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-            Let’s Connect
-          </h2>
-          <div className="h-1 w-20 bg-white mx-auto rounded-full mb-6" />
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
-            Whether it’s a job opportunity or collaboration — I’d love to hear from you.
-          </p>
-        </motion.div>
+    <section id="contact" className="relative overflow-hidden border-t border-white/[0.06] py-24 md:py-32">
+      <div
+        className="pointer-events-none absolute -bottom-48 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-signal/[0.06] blur-[120px]"
+        aria-hidden
+      />
+      <Container className="relative">
+        <SectionHeader
+          index="07"
+          label="contact"
+          title={
+            <>
+              Have a model to ship? <span className="text-zinc-500">Let's talk.</span>
+            </>
+          }
+          lede="Open to roles and collaborations in computer vision, MLOps and applied ML. I usually reply within a day."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="bg-white text-black p-6 sm:p-8 rounded-3xl shadow-2xl"
-          >
-            <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
-            <form
-            action="https://formspree.io/f/xqablgep"
-            method="POST"
-            className="space-y-6"
-          >
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
+          <Reveal className="flex flex-col gap-3">
+            {channels.map(({ href, label, value, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="spot panel panel-hover group flex items-center gap-4 p-5"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-300 transition-colors group-hover:border-signal/40 group-hover:text-signal">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="label block">{label}</span>
+                  <span className="mt-0.5 block truncate text-zinc-100">{value}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-colors group-hover:text-zinc-200" />
+              </a>
+            ))}
+            <div className="panel flex items-center gap-4 p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-zinc-300">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="label block">Based in</span>
+                <span className="mt-0.5 block text-zinc-100">{profile.location} · onsite / hybrid / remote</span>
+              </span>
+            </div>
+          </Reveal>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    className="mt-2 bg-gray-50"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input
-                    id="email"
+          <Reveal delay={0.08}>
+            <form action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit} className="panel p-6 sm:p-8">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block text-sm text-zinc-400">
+                  Name
+                  <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={fieldClass} />
+                </label>
+                <label className="block text-sm text-zinc-400">
+                  Email
+                  <input
                     name="email"
                     type="email"
                     required
-                    placeholder="your.email@example.com"
-                    className="mt-2 bg-gray-50"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    className={fieldClass}
                   />
-                </div>
+                </label>
               </div>
-              <div>
-                <Label htmlFor="message">Message</Label>
-                <Textarea
-                  id="message"
+              <label className="mt-5 block text-sm text-zinc-400">
+                Message
+                <textarea
                   name="message"
                   required
-                  placeholder="Let me know what you want to talk about..."
-                  className="mt-2 bg-gray-50 min-h-[150px]"
+                  rows={6}
+                  placeholder="What are you working on?"
+                  className={`${fieldClass} resize-y`}
                 />
+              </label>
+
+              <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm" role="status" aria-live="polite">
+                  {status === "sent" && (
+                    <span className="inline-flex items-center gap-1.5 text-signal">
+                      <Check className="h-4 w-4" /> Thanks! Your message is on its way.
+                    </span>
+                  )}
+                  {status === "error" && (
+                    <span className="text-red-400">
+                      Couldn't send. Please email me directly at {profile.email}.
+                    </span>
+                  )}
+                </p>
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-signal px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-signal-dim disabled:opacity-60"
+                >
+                  {status === "sending" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )}
+                  {status === "sending" ? "Sending…" : "Send message"}
+                </button>
               </div>
-              <Button
-                type="submit"
-                className="w-full bg-black text-white hover:bg-gray-800 py-4 text-base sm:text-lg font-medium rounded-xl flex items-center justify-center gap-3 transition-all duration-300 hover:shadow-lg"
-              >
-                <Send className="w-5 h-5" />
-                Send Message
-              </Button>
             </form>
-          </motion.div>
-
-          {/* Contact Info + Social Links */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="space-y-8"
-          >
-            <div className="bg-white/5 backdrop-blur-sm p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6">
-              <h3 className="text-2xl font-bold">Get in Touch</h3>
-
-              {[
-                {
-                  icon: <Mail className="w-6 h-6 text-white" />,
-                  label: "Email",
-                  value: "ashrithsambaraju@gmail.com",
-                },
-                {
-                  icon: <MapPin className="w-6 h-6 text-white" />,
-                  label: "Location",
-                  value: "Onsite / Hybrid / Remote",
-                },
-                {
-                  icon: <Phone className="w-6 h-6 text-white" />,
-                  label: "Response Time",
-                  value: "Typically replies within 24 hours",
-                },
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <p className="text-gray-300 text-sm">{item.label}</p>
-                    <p className="text-white font-medium">{item.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-white/5 backdrop-blur-sm p-6 sm:p-8 rounded-3xl border border-white/10">
-              <h3 className="text-xl font-bold mb-4">Find Me Online</h3>
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="https://github.com/ASHRITH-SAMBARAJU"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="GitHub"
-                  className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
-                >
-                  <Github className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/ashrith-sambaraju"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="LinkedIn"
-                  className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
-                >
-                  <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </a>
-                <a
-                  href="mailto:ashrithsambaraju@gmail.com"
-                  title="Email"
-                  className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110"
-                >
-                  <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
+          </Reveal>
         </div>
-
-        {/* Copyright */}
-        <p className="text-center text-gray-400 mt-16 text-sm">
-          © {new Date().getFullYear()} Ashrith Sambaraju. All rights reserved.
-        </p>
-      </div>
+      </Container>
     </section>
   );
 };

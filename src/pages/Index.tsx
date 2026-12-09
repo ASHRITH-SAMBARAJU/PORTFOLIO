@@ -1,48 +1,35 @@
+import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
-import PublicationsCertifications from "@/components/PublicationsCertifications";
+import ProcessSection from "@/components/ProcessSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ResumeSection from "@/components/ResumeSection";
+import PublicationsCertifications from "@/components/PublicationsCertifications";
 import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <section id="home">
-        <HeroSection />
-      </section>
-
-      <section id="about">
-        <AboutSection />
-      </section>
-
-      <section id="publications-certifications">
-        <PublicationsCertifications />
-      </section>  
-
-      <section id="projects">
-        <ProjectsSection />
-      </section>
-
-      <section id="skills">
-        <SkillsSection />
-      </section>
-
-      <section id="experience">
-        <ExperienceSection />
-      </section>
-
-      <section id="resume">
-        <ResumeSection />
-      </section>
-
-      <section id="contact">
-        <ContactSection />
-      </section>
-    </div>
-  );
-};
+const Index = () => (
+  <>
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-ink"
+    >
+      Skip to content
+    </a>
+    <Navbar />
+    <main id="main">
+      <HeroSection />
+      <AboutSection />
+      <ProcessSection />
+      <ExperienceSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <PublicationsCertifications />
+      <ContactSection />
+    </main>
+    <Footer />
+  </>
+);
 
 export default Index;

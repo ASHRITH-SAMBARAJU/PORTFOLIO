@@ -2,137 +2,301 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design system variables */
+/* Dark "AI lab" design tokens (shadcn variables are kept so ui/* components match). */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 220 14% 3%;
+    --foreground: 240 5% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 220 12% 6%;
+    --card-foreground: 240 5% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 220 12% 6%;
+    --popover-foreground: 240 5% 96%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 84 81% 67%;
+    --primary-foreground: 220 14% 4%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 220 8% 12%;
+    --secondary-foreground: 240 5% 96%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 8% 12%;
+    --muted-foreground: 240 5% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 220 8% 12%;
+    --accent-foreground: 240 5% 96%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.1;
+    --ring: 84 81% 67%;
 
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --radius: 0.75rem;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
 
-  /* ✅ Desktop: active nav underline */
-  .active-link {
-    position: relative;
-    color: white;
+  ::selection {
+    @apply bg-signal text-ink;
   }
 
-  .active-link::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: white;
-    transition: width 0.3s ease;
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 
-  /* ✅ Mobile: active nav highlight */
-  .active-link-mobile {
-    font-weight: bold;
-    border-bottom: 2px solid white;
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-ink;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(560%);
+    opacity: 0;
+  }
+}
+
+@keyframes scan-idle {
+  0%,
+  70% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(560%);
+    opacity: 0;
+  }
+}
+
+@keyframes detect {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flow {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .hero-in {
+    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* ✨ Hover underline animation */
-  .nav-item {
-    position: relative;
+  /* Hero portrait: a scan sweeps down, then the detection box snaps on. */
+  .scan-line {
+    background: linear-gradient(to bottom, transparent, rgb(190 242 100 / 0.16) 85%, rgb(190 242 100 / 0.7) 100%);
+    animation: scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both, scan-idle 6s linear 2.6s infinite;
+  }
+  .detect-box {
+    animation: detect 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
   }
 
-  .nav-item::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0%;
-    height: 2px;
-    background-color: white;
-    transition: width 0.3s ease;
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 
-  .nav-item:hover::after {
-    width: 100%;
+  /* Cursor-following glow on cards: --mx/--my are set by the pointer handler in App. */
+  .spot:hover {
+    background-image: radial-gradient(
+      420px circle at var(--mx, -999px) var(--my, -999px),
+      rgb(190 242 100 / 0.07),
+      transparent 45%
+    );
+  }
+
+  /* Illustrations inside experience cards: hidden until the card scrolls in (.is-on). */
+  .viz [data-step] {
+    opacity: 0;
+    transition:
+      opacity 0.5s ease,
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .viz.is-on [data-step] {
+    opacity: 1;
+  }
+  .viz .draw {
+    stroke-dasharray: var(--len, 600);
+    stroke-dashoffset: var(--len, 600);
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+  }
+  .viz.is-on .draw {
+    stroke-dashoffset: 0;
+  }
+  .viz [data-bar] {
+    width: 0;
+    transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+  .viz.is-on [data-bar] {
+    width: var(--w);
+  }
+  .viz [data-scatter] {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0.55;
+    transition:
+      transform 1.4s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 1.4s ease;
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+  .viz.is-on [data-scatter] {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* Hover-to-replay: snap back to the start state instantly (see restartViz). */
+  .viz-reset [data-step],
+  .viz-reset [data-bar],
+  .viz-reset [data-scatter],
+  .viz-reset .draw {
+    transition: none !important;
+  }
+  .viz-reset [data-step] {
+    opacity: 0 !important;
+  }
+  .viz-reset [data-bar] {
+    width: 0 !important;
+  }
+  .viz-reset [data-scatter] {
+    transform: translate(var(--dx), var(--dy)) !important;
+    opacity: 0.55 !important;
+  }
+  .viz-reset .draw {
+    stroke-dashoffset: var(--len, 600) !important;
+  }
+
+  .flow-dot {
+    animation: flow 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .caret::after {
+    content: "▋";
+    margin-left: 2px;
+    color: #bef264;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in,
+    .animate-ping,
+    .scan-line,
+    .detect-box,
+    .marquee-track,
+    .flow-dot,
+    .caret::after {
+      animation: none;
+    }
+    .scan-line {
+      opacity: 0;
+    }
+    .viz [data-step],
+    .viz [data-bar],
+    .viz [data-scatter],
+    .viz .draw {
+      transition: none;
+    }
+  }
+
+  /* Faint blueprint grid used behind the hero and section heads. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .mask-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/[0.08] bg-panel;
+  }
+
+  .panel-hover {
+    @apply transition-colors duration-300 hover:border-signal/40;
+  }
+
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-xs text-zinc-300;
   }
 }

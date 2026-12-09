@@ -1,147 +1,119 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Github, Brain, ShoppingCart, ShieldCheck, Home, Film, BarChart3 } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { Container, Reveal, SectionHeader } from "./lab";
+import { links, projects } from "@/data/site";
 
-const ProjectsSection = () => {
-  const projects = [
-    {
-      title: "AI Powered Brain Tumor Detection using Hybrid Deep Learning Models",
-      description:
-        "AI-driven brain tumor detection system using a hybrid VGG16–ResNet-50–EfficientNetB2 model with Grad-CAM. It uses a dual-input approach to analyze MRI scans and symptoms, and includes symptom screening, treatment suggestions, and PDF report generation.",
-      techStack: [
-        "TensorFlow",
-        "OpenCV",
-        "VGG16",
-        "ResNet-50",
-        "EfficientNetB2",
-        "Grad-CAM",
-        "Streamlit",
-      ],
-      github: "https://github.com/ASHRITH-SAMBARAJU/BRAIN-TUMOR-DETECTION",
-      icon: Brain,
-      iconColor: "text-blue-200",
-      gradient: "from-blue-500 to-purple-600",
-    },
-    {
-      title: "E-Commerce Web Application Using MERN Stack",
-      description:
-        "Developed a Full-stack online shopping platform with Product Listing, User Authentication, and Inventory Management & Cart Features. Built responsive interfaces with React, implemented REST APIs & managed data handling with MongoDB.",
-      techStack: ["React", "Node.js", "MongoDB", "Express", "Postman", "REST APIs"],
-      github: "https://github.com/ASHRITH-SAMBARAJU/E-COMMERCE-APPLICATION",
-      icon: ShoppingCart,
-      iconColor: "text-green-300",
-      gradient: "from-green-500 to-emerald-600",
-    },
-    {
-      title: "Blockchain Based Academic Credentials Issuance",
-      description:
-        "Blockchain-based academic certificate platform with secure login and role-based dashboards for students, universities, and verifiers. Enables tamper-proof credential issuance and seamless verification using Ethers.js and Twilio OTP authentication.",
-      techStack: ["React", "Ethereum", "Ethers.js", "Solidity", "Tailwind CSS", "Twilio OTP"],
-      github:
-        "https://github.com/ASHRITH-SAMBARAJU/BLOCKCHAIN-BASED-ACADEMIC-CREDENTIALS-ISSUANCE",
-      icon: ShieldCheck,
-      iconColor: "text-red-300",
-      gradient: "from-orange-500 to-red-600",
-    },
-    {
-      title: "MernGrove Interior Decor Application",
-      description:
-        "MernGrove is a full-stack e-commerce web application designed for interior decor shopping. It enables users to browse, favorite, and purchase home decor products through a modern, responsive, and engaging interface. Built with a focus on a smooth and intuitive frontend experience.",
-      techStack: ["HTML", "CSS", "React", "Node.js", "MongoDB"],
-      github:
-        "https://github.com/ASHRITH-SAMBARAJU/MERNGROVE-INTERIOR-DECOR-APPLICATION",
-      icon: Home,
-      iconColor: "text-pink-300",
-      gradient: "from-pink-500 to-rose-600",
-    },
-    {
-      title: "ML Based - Movie Recommendation System",
-      description:
-        "Machine learning–based movie recommendation system using content-based and collaborative filtering. Uses NumPy, pandas, and scikit-learn for efficient data handling and recommendation logic. Trained on the MovieLens dataset sourced from Kaggle for generating personalized suggestions.",
-      techStack: ["Python", "Pandas", "Scikit-learn", "NumPy", "Matplotlib", "Seaborn"],
-      github: "https://github.com/ASHRITH-SAMBARAJU/MOVIE-RECOMMENDATION-PROJECT",
-      icon: Film,
-      iconColor: "text-blue-300",
-      gradient: "from-indigo-500 to-blue-600",
-    },
-    {
-      title: "ML Based - Iris Classification Project",
-      description:
-        "Supervised learning model for Iris flower classification using TensorFlow, scikit-learn, NumPy, and pandas. Trained on the Iris dataset with features like sepal and petal dimensions. Accurately classifies flowers into three species - Setosa, Versicolor, and Virginica using standard ML algorithms.",
-      techStack: ["Python", "Scikit-learn", "Matplotlib", "Pandas", "Seaborn", "NumPy"],
-      github: "https://github.com/ASHRITH-SAMBARAJU/IRIS-CLASSIFICATION-PROJECT",
-      icon: BarChart3,
-      iconColor: "text-yellow-300",
-      gradient: "from-yellow-500 to-amber-600",
-    },
-  ];
+const ProjectsSection = () => (
+  <section id="projects" className="border-t border-white/[0.06] py-24 md:py-32">
+    <Container>
+      <SectionHeader
+        index="04"
+        label="projects"
+        title="Selected builds."
+        lede="Research and side projects, from published medical-imaging work to full-stack apps."
+      />
 
-  return (
-    <section
-      id="projects"
-      className="py-24 bg-gradient-to-br from-black via-gray-900 to-black text-white"
-    >
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-            Featured Projects
-          </h2>
-          <div className="h-1 w-24 bg-white mx-auto rounded-full mb-6"></div>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            A showcase of my technical skills and creative problem-solving abilities
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {projects.map((project, index) => (
-            <Card
-              key={index}
-              className="bg-white text-black hover:shadow-2xl transition-all duration-500 group transform hover:scale-105 border-0 overflow-hidden"
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p, i) => (
+          <Reveal
+            key={p.title}
+            delay={(i % 3) * 0.06}
+            // Featured card is 2×2 on large screens so 1 featured + 5 cards fill a 3×3 grid exactly;
+            // on 2-column tablets the last card stretches to avoid an orphan.
+            className={
+              p.featured
+                ? "md:col-span-2 lg:row-span-2"
+                : i === projects.length - 1
+                  ? "md:col-span-2 lg:col-span-1"
+                  : ""
+            }
+          >
+            <a
+              href={p.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`spot panel panel-hover group relative flex h-full flex-col overflow-hidden p-6 ${
+                p.featured ? "md:p-8" : ""
+              }`}
             >
-              <CardHeader className="pb-4">
+              {p.featured && (
                 <div
-                  className={`w-16 h-16 rounded-xl bg-gradient-to-r ${project.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <project.icon className={`w-8 h-8 ${project.iconColor}`} />
-                </div>
-                <CardTitle className="text-xl font-bold leading-tight group-hover:text-gray-700 transition-colors">
-                  {project.title}
-                </CardTitle>
-                <CardDescription className="text-gray-600 text-base leading-relaxed">
-                  {project.description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full font-medium hover:bg-gray-200 transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                  className="bg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_left,#000,transparent_70%)]"
+                  aria-hidden
+                />
+              )}
+              <div className="relative flex items-start justify-between gap-4">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+                  <span className="text-signal">{String(i + 1).padStart(2, "0")}</span> · {p.tag}
+                </span>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-zinc-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+              </div>
 
-                {/* Added margin for spacing above the button */}
-                <div className="pt-6">
-                  <a href={project.github} target="_blank" rel="noopener noreferrer">
-                    <Button
-                      size="sm"
-                      className="w-full bg-black text-white hover:bg-gray-800 rounded-xl flex items-center justify-center gap-2"
-                    >
-                      <Github className="w-4 h-4" />
-                      GitHub
-                    </Button>
-                  </a>
+              <h3
+                className={`relative mt-6 font-display font-semibold leading-snug text-zinc-50 ${
+                  p.featured ? "text-2xl md:text-3xl" : "text-xl"
+                }`}
+              >
+                {p.title}
+              </h3>
+              {p.badge && (
+                <span className="relative mt-3 w-fit rounded-md border border-signal/25 bg-signal/[0.06] px-2 py-0.5 font-mono text-[11px] text-signal">
+                  {p.badge}
+                </span>
+              )}
+              <p
+                className={`relative mt-3 leading-relaxed text-zinc-400 ${
+                  p.featured ? "max-w-2xl text-base" : "text-[15px]"
+                }`}
+              >
+                {p.blurb}
+              </p>
+
+              {p.pipeline && (
+                <div
+                  role="img"
+                  className="relative mt-8 hidden items-center gap-3 font-mono text-[11px] text-zinc-400 sm:flex"
+                  aria-label={`Model pipeline: ${p.pipeline.inputs.join(", ")}, ${p.pipeline.fuse}, ${p.pipeline.out}`}
+                >
+                  <div className="flex flex-col gap-1.5">
+                    {p.pipeline.inputs.map((m) => (
+                      <span key={m} className="rounded-md border border-white/10 bg-ink/80 px-2.5 py-1.5">
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="h-px w-8 bg-gradient-to-r from-white/10 to-signal/60" />
+                  <span className="rounded-md border border-signal/40 bg-signal/[0.08] px-2.5 py-1.5 text-signal">
+                    {p.pipeline.fuse}
+                  </span>
+                  <span className="h-px w-8 bg-gradient-to-r from-signal/60 to-white/10" />
+                  <span className="rounded-md border border-white/10 bg-ink/80 px-2.5 py-1.5">{p.pipeline.out}</span>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+              )}
+
+              <div className="relative mt-auto flex flex-wrap gap-1.5 pt-6">
+                {p.tech.map((t) => (
+                  <span key={t} className="chip">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </a>
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
+
+      <Reveal className="mt-10 flex justify-center">
+        <a
+          href={links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/5"
+        >
+          <Github className="h-4 w-4" /> More on GitHub
+        </a>
+      </Reveal>
+    </Container>
+  </section>
+);
 
 export default ProjectsSection;
