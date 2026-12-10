@@ -1,5 +1,5 @@
 import { Container, Reveal, SectionHeader } from "./lab";
-import { about } from "@/data/site";
+import { about, profile } from "@/data/site";
 
 const AboutSection = () => (
   <section id="about" className="py-24 md:py-32">
@@ -16,9 +16,17 @@ const AboutSection = () => (
 
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <Reveal className="space-y-5 text-base leading-relaxed text-zinc-300 md:text-lg">
-          {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
+          {about.paragraphs.map((p) => {
+            // Bold the name wherever it appears, as in the original bio.
+            const [before, ...rest] = p.split(profile.name);
+            return (
+              <p key={p.slice(0, 24)}>
+                {before}
+                {rest.length > 0 && <strong className="font-semibold text-zinc-50">{profile.name}</strong>}
+                {rest.join(profile.name)}
+              </p>
+            );
+          })}
         </Reveal>
 
         <Reveal delay={0.1}>

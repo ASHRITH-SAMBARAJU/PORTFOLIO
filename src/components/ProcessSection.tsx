@@ -78,10 +78,10 @@ const ProcessSection = () => {
           label="process"
           title={
             <>
-              From raw images to a model <span className="text-signal">in production</span>.
+              From raw data to a model <span className="text-signal">in production</span>.
             </>
           }
-          lede="The loop I run on every computer-vision project, from first dataset to live endpoint."
+          lede="The loop I run on every ML project, from first dataset to live endpoint."
         />
 
         {/* Pipeline */}

@@ -13,8 +13,8 @@ export const profile = {
   email: "ashrithsambaraju@gmail.com",
   company: "Bharat Smart Services",
   summary:
-    "I design, train and ship production computer-vision and ML systems: from meter-image classifiers serving millions of consumers to OCR pipelines and MLOps tooling that make models easier to build and trust.",
-  rotating: ["computer vision systems", "MLOps pipelines", "OCR & document AI", "production ML on AWS"],
+    "I love taking AI ideas all the way to production: shaping the data, training and tuning the model, deploying it, and making sure it keeps working. Right now I ship ML systems at Bharat Smart Services, and I'm open to AI/ML engineering roles across domains.",
+  rotating: ["production ML systems", "deep learning models", "LLM-powered tools", "MLOps pipelines"],
 };
 
 export const links = {
@@ -36,19 +36,23 @@ export const stats = [
   { value: "25M+", label: "consumers served monthly by my classifier" },
   { value: "~200", label: "fine-grained meter-make classes" },
   { value: "94%", label: "accuracy in classification & OCR" },
-  { value: "5", label: "CV projects on my MLOps platform" },
+  { value: "5", label: "ML projects on my MLOps platform" },
 ];
 
 export const about = {
+  // Ashrith's own bio from the earlier site, kept word for word except the first
+  // sentence, which was updated from "aspiring Software Developer" to the current role.
+  // The name is rendered bold by AboutSection.
   paragraphs: [
-    "I'm an AI/ML Engineer at Bharat Smart Services (Coral Innovations), where I build the machine-learning systems behind smart-meter operations for Tata Power, Telangana DISCOMs and the Bihar distribution network.",
-    "My work spans the whole lifecycle: curating data, training and tuning models in PyTorch, and deploying them as containerised services on AWS. I care about the unglamorous parts too: image-quality gates, dataset leakage checks, resumable training and monitoring.",
-    "I hold a B.Tech in Computer Science (AI & ML) and am the lead author of a published paper on hybrid deep-learning models for brain-tumour classification. Outside work, it's sports, games and the occasional good book.",
+    "Hey! I’m Ashrith Sambaraju - an AI/ML Engineer who loves building intelligent systems end to end, from data and models to deployment, with a solid foundation in data structures and algorithms.",
+    "I’m passionate about building AI-powered solutions that connect smart technologies with real-world usability. I enjoy collaborating in teams, turning innovative ideas into impactful solutions, and constantly growing my technical craft.",
+    "Whether it’s contributing to meaningful projects or exploring new challenges, I’m always eager to make a difference through technology.",
+    "Beyond tech, I unwind through sports, gaming, and on rare occasions diving into a good book. I believe in balancing curiosity and creativity, both in and out of code.",
   ],
   facts: [
     { k: "role", v: "AI / ML Engineer" },
     { k: "company", v: "Bharat Smart Services" },
-    { k: "focus", v: "Computer Vision · MLOps · OCR" },
+    { k: "focus", v: "Machine Learning · Deep Learning · MLOps" },
     { k: "stack", v: "Python · PyTorch · AWS" },
     { k: "education", v: "B.Tech CSE (AI & ML), JNTUH · 7.93" },
     { k: "based_in", v: "Hyderabad, India" },

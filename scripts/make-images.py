@@ -78,7 +78,7 @@ def og_image(photo: Image.Image) -> None:
     d.text((x, 240), "Sambaraju", font=font("segoeuib.ttf", 92), fill=TEXT)
     d.text(
         (x, 365),
-        "Computer vision · MLOps · Production ML on AWS",
+        "Machine learning · Deep learning · MLOps",
         font=font("segoeui.ttf", 28),
         fill=MUTED,
     )

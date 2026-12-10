@@ -54,7 +54,7 @@ const ContactSection = () => {
               Have a model to ship? <span className="text-zinc-500">Let's talk.</span>
             </>
           }
-          lede="Open to roles and collaborations in computer vision, MLOps and applied ML. I usually reply within a day."
+          lede="Open to AI/ML engineering roles and collaborations, across domains. I usually reply within a day."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
