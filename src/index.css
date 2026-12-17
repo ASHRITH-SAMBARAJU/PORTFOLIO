@@ -90,31 +90,6 @@
   }
 }
 
-@keyframes scan {
-  from {
-    transform: translateY(-100%);
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(560%);
-    opacity: 0;
-  }
-}
-
-@keyframes detect {
-  from {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -164,15 +139,6 @@
     transform: translateY(100%);
     opacity: 0;
     transition: none; /* jump back below without sweeping across */
-  }
-
-  /* Hero portrait: a scan sweeps down once, then the detection box snaps on (hover replays it). */
-  .scan-line {
-    background: linear-gradient(to bottom, transparent, rgb(190 242 100 / 0.16) 85%, rgb(190 242 100 / 0.7) 100%);
-    animation: scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.4s both;
-  }
-  .detect-box {
-    animation: detect 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
   }
 
   .marquee-track {
@@ -270,14 +236,11 @@
     .hero-rise,
     .animate-ping,
     .animate-pulse,
-    .scan-line,
-    .detect-box,
     .marquee-track,
     .flow-dot,
     .caret::after {
       animation: none;
     }
-    .scan-line,
     .flow-dot {
       display: none;
     }

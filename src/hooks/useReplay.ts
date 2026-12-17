@@ -68,12 +68,3 @@ export const restartViz = (el: HTMLElement) => {
   void el.offsetWidth; // flush styles so the reset state is applied before we release it
   el.classList.remove("viz-reset");
 };
-
-/** Restart CSS keyframe animations on matching descendants. */
-export const restartAnimations = (el: HTMLElement, selector: string) => {
-  el.querySelectorAll<HTMLElement>(selector).forEach((n) => {
-    n.style.animation = "none";
-    void n.offsetWidth;
-    n.style.animation = "";
-  });
-};

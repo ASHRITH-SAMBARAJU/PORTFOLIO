@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { Container } from "./lab";
 import CountUp from "./CountUp";
 import NeuralField from "./NeuralField";
 import { links, profile, RESUME_PATH, skills, stats } from "@/data/site";
-import { restartAnimations, useReplay } from "@/hooks/useReplay";
 import { prefersReducedMotion } from "@/hooks/useInViewOnce";
 
 /**
@@ -51,17 +50,6 @@ const tickerItems = Array.from(
       .flatMap((s) => s.items),
   ),
 );
-
-// Hovering / tapping the portrait re-runs the scan sweep and the detection lock-on.
-const PortraitFx = ({ children }: { children: ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  useReplay(ref, (el) => restartAnimations(el, ".scan-line, .detect-box"));
-  return (
-    <div ref={ref} className="relative overflow-hidden rounded-xl">
-      {children}
-    </div>
-  );
-};
 
 const HeroSection = () => (
   <section id="top" className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
@@ -145,17 +133,17 @@ const HeroSection = () => (
           </div>
         </div>
 
-        {/* Portrait framed like a detection result */}
+        {/* Portrait in a lab-style frame */}
         <figure style={{ animationDelay: "100ms" }} className="hero-rise relative mx-auto w-full max-w-[300px] sm:max-w-[380px]"
         >
-          <div data-replay="3000" className="panel relative overflow-hidden p-2">
+          <div className="panel relative overflow-hidden p-2">
             <div className="flex items-center justify-between px-2 pb-2 pt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
               <span>inference · frame_001</span>
               <span className="flex items-center gap-1.5 text-signal">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal" /> live
               </span>
             </div>
-            <PortraitFx>
+            <div className="relative overflow-hidden rounded-xl">
               <picture>
                 <source srcSet="/profile-portrait.webp" type="image/webp" />
                 <img
@@ -168,23 +156,9 @@ const HeroSection = () => (
                   className="block aspect-[4/5] w-full object-cover"
                 />
               </picture>
-              {/* scanning line sweeps the frame, then the detection box locks on */}
-              <div className="scan-line pointer-events-none absolute inset-x-0 top-0 h-24" aria-hidden />
-              <div className="detect-box absolute left-[40%] top-[5.5%] h-[19%] w-[21%]" aria-hidden>
-                <span className="absolute -top-px left-0 -translate-y-full whitespace-nowrap bg-signal px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
-                  ml_engineer · <CountUp value="0.98" duration={1600} replayDelay={1500} />
-                </span>
-                <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-signal" />
-                <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-signal" />
-                <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-signal" />
-                <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-signal" />
-              </div>
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-              <figcaption className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-zinc-300">
-                <span>{profile.location}</span>
-                <span>ResNet-18 · top-1</span>
-              </figcaption>
-            </PortraitFx>
+              <figcaption className="absolute bottom-3 left-3 font-mono text-[10px] text-zinc-300">{profile.location}</figcaption>
+            </div>
           </div>
           <div className="absolute -right-3 -top-3 h-6 w-6 border-r border-t border-signal/50" aria-hidden />
           <div className="absolute -bottom-3 -left-3 h-6 w-6 border-b border-l border-signal/50" aria-hidden />

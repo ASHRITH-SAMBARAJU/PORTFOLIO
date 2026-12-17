@@ -20,6 +20,9 @@ MUTED = (161, 161, 170)
 # Upper-body crop (4:5) out of the full-length photo.
 CROP = (165, 720, 585, 1245)
 
+# True: natural colour portrait. False: high-contrast black & white.
+COLOR = True
+
 
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS / name), size)
@@ -28,6 +31,10 @@ def font(name: str, size: int) -> ImageFont.FreeTypeFont:
 def portrait() -> Image.Image:
     src = Image.open(PUBLIC / "profile.jpeg").convert("RGB")
     img = src.crop(CROP)
+    if COLOR:
+        # Light touch: a little contrast so it holds up against the dark page.
+        img = ImageEnhance.Contrast(img).enhance(1.05)
+        return img
     img = ImageOps.grayscale(img).convert("RGB")
     img = ImageEnhance.Contrast(img).enhance(1.12)
     img = ImageEnhance.Brightness(img).enhance(0.96)
@@ -39,13 +46,6 @@ def grid(draw: ImageDraw.ImageDraw, w: int, h: int, step: int = 40) -> None:
         draw.line([(x, 0), (x, h)], fill=LINE)
     for y in range(0, h, step):
         draw.line([(0, y), (w, y)], fill=LINE)
-
-
-def corner_box(draw, box, color, length=18, width=3):
-    x0, y0, x1, y1 = box
-    for (x, y, dx, dy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
-        draw.line([(x, y), (x + dx * length, y)], fill=color, width=width)
-        draw.line([(x, y), (x, y + dy * length)], fill=color, width=width)
 
 
 def og_image(photo: Image.Image) -> None:
@@ -61,15 +61,6 @@ def og_image(photo: Image.Image) -> None:
     px, py = w - pw - 70, (h - ph) // 2
     img.paste(photo.resize((pw, ph), Image.LANCZOS), (px, py))
     d.rectangle([px, py, px + pw, py + ph], outline=(255, 255, 255, 40), width=1)
-    # Face detection box (same proportions as the site's overlay).
-    fx0, fy0 = px + int(pw * 0.40), py + int(ph * 0.055)
-    fx1, fy1 = px + int(pw * 0.61), py + int(ph * 0.245)
-    corner_box(d, (fx0, fy0, fx1, fy1), ACCENT)
-    label = "ml_engineer · 0.98"
-    lf = font("consolab.ttf", 16)
-    tw = d.textlength(label, font=lf)
-    d.rectangle([fx0, fy0 - 26, fx0 + tw + 14, fy0 - 2], fill=ACCENT)
-    d.text((fx0 + 7, fy0 - 24), label, font=lf, fill=BG)
 
     # Text column.
     x = 70
