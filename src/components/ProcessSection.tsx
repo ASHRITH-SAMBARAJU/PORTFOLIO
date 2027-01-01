@@ -37,9 +37,10 @@ const stages = [
   },
 ];
 
-// Illustrative run log, revealed line by line.
+// Illustrative run log, revealed line by line. Deliberately generic (titled example-run,
+// no class count) so it isn't mistaken for the real meter-classifier results.
 const log: { text: string; tone?: "cmd" | "ok" | "dim" }[] = [
-  { text: "$ python train.py --model resnet18 --classes 200", tone: "cmd" },
+  { text: "$ python train.py --model resnet18 --epochs 30", tone: "cmd" },
   { text: "[data]   leakage check ✓  duplicates across splits: 0", tone: "dim" },
   { text: "[optuna] trial 23/40 pruned · best lr=3.2e-4", tone: "dim" },
   { text: "epoch 01/30  loss 2.913  val_acc 0.412" },
@@ -132,7 +133,7 @@ const ProcessSection = () => {
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-signal/70" />
-              <span className="ml-2 font-mono text-xs text-zinc-500">~/meter-classifier · train.log</span>
+              <span className="ml-2 font-mono text-xs text-zinc-500">~/example-run · train.log</span>
             </div>
             <div className="overflow-x-auto p-4 sm:p-5" aria-label="Example training run log">
               {log.map((l, i) => (

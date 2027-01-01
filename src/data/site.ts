@@ -33,10 +33,10 @@ export const navItems = [
 ];
 
 export const stats = [
-  { value: "25M+", label: "consumers served monthly by my classifier" },
+  { value: "~25M", label: "consumer-scale workflows my classifier supports monthly" },
   { value: "~200", label: "fine-grained meter-make classes" },
-  { value: "94%", label: "accuracy in classification & OCR" },
-  { value: "5", label: "ML projects on my MLOps platform" },
+  { value: "96%", label: "meter-make accuracy, up from 92% after HPO" },
+  { value: "+4%", label: "accuracy gain (up to) for colleagues' models on my MLOps pipeline" },
 ];
 
 export const about = {
@@ -92,22 +92,24 @@ export const experience: Experience[] = [
       {
         title: "AI-Assisted MLOps Pipeline for Computer Vision Systems",
         visual: "hpo",
-        metric: "5 CV projects",
+        metric: "3 prod models improved",
         points: [
           "Architected a modular MLOps platform supporting 5 computer vision projects using ResNet-18 and 2-/4-class YOLOv5n models.",
           "Integrated Claude API and Optuna (TPE, MedianPruner) for AI-assisted hyperparameter search, protocol screening, automated tuning and baseline comparison.",
-          "Built a custom experiment-management system with resumable training, checkpoint recovery, persistent Optuna studies, trial reporting and GPU/CPU/RAM monitoring.",
+          "Built a custom experiment-management system integrating MLflow for experiment tracking and Prefect for workflow orchestration, with resumable training, checkpoint recovery, persistent Optuna studies, trial reporting and GPU/CPU/RAM monitoring.",
           "Developed a React + TypeScript dashboard with FastAPI for live HPO monitoring, experiment analytics, model comparisons and dataset integrity checks, including deduplication and cross-split leakage detection.",
+          "Used the pipeline to improve 3 production classification models, raising accuracy, precision and F1 through automated hyperparameter optimization; meter-make accuracy rose from 92% to 96% on the test set, with gains also observed on client production data.",
+          "Adopted by other AI developers at the company, whose models improved by up to 4% accuracy, with precision and F1 each improving by 2.5-3%.",
         ],
-        tech: ["Python", "PyTorch", "YOLOv5n", "Optuna", "Claude API", "FastAPI", "React", "TypeScript", "SQLite", "Pandas", "NumPy", "NVIDIA-SMI", "psutil"],
+        tech: ["Python", "PyTorch", "YOLOv5n", "Optuna", "MLflow", "Prefect", "Claude API", "FastAPI", "React", "TypeScript", "SQLite", "Pandas", "NumPy", "NVIDIA-SMI", "psutil"],
       },
       {
         title: "Production-Scale Smart Meter Make Classification System",
         visual: "classify",
-        metric: "~94% · 25M scale",
+        metric: "96% · 25M scale",
         points: [
           "Architected and deployed a production-scale meter classification system supporting nearly 200 fine-grained meter-make classes across Tata Power, Telangana DISCOMs and the entire Bihar distribution network.",
-          "Developed a PyTorch ResNet-18 classifier, achieving approximately 94% classification accuracy across supported meter-make classes.",
+          "Developed a PyTorch ResNet-18 classifier, achieving 96% (up from 92%) classification accuracy after HPO with my MLOps pipeline.",
           "Implemented OpenCV-based image-quality checks to identify dark, blurred, glare-affected and low-quality meter images before model inference.",
           "Productionized containerized inference using Docker, AWS ECR and AWS Lambda, delivering automated Top-3 meter-make predictions and supporting workflows at approximately 25 million-consumer scale monthly.",
         ],
@@ -140,14 +142,16 @@ export const experience: Experience[] = [
     ],
   },
   {
-    company: "IIIT Hyderabad × Swecha",
-    role: "AI Developer Intern",
+    company: "Swecha Organization",
+    org: "IIIT Hyderabad",
+    role: "Summer of AI Intern",
     period: "May 2024 — Jun 2024",
     location: "Hyderabad",
     logo: "/logos/swecha_logo.png",
     points: [
-      "Took part in the internship programme, including a 5-day workshop at IIIT Hyderabad, gaining hands-on experience in AI/ML, deep learning and generative AI.",
-      "Developed AI-driven solutions for cultural preservation and explored Transformer models.",
+      "Engineered a Telugu-language chatbot using custom NLP models with TensorFlow, achieving over 90% accuracy in intent recognition.",
+      "Collected and pre-processed regional NLP datasets to improve linguistic coverage and model performance by ~25%.",
+      "Completed a 5-day workshop at IIIT Hyderabad covering AI/ML, deep learning and Generative AI.",
     ],
   },
 ];
@@ -168,13 +172,14 @@ export const projects: Project[] = [
   {
     title: "Brain Tumour Detection & Treatment Recommendation",
     blurb:
-      "Hybrid VGG16 + ResNet-50 + EfficientNetB2 model with Grad-CAM explanations for MRI-based tumour detection. Combines image and symptom inputs, adds symptom screening, treatment suggestions and PDF report generation to support clinical decisions.",
-    tech: ["TensorFlow", "VGG16", "ResNet-50", "EfficientNetB2", "Grad-CAM", "OpenCV", "Streamlit"],
+      "Hybrid VGG16–ResNet-50 feature-concatenation model, benchmarked against a fine-tuned EfficientNetB2, classifying brain MRI scans into 4 classes on the Kaggle Brain Tumor MRI dataset (3,264 images). Reached 79.1% accuracy and 78.9% macro F1 on the test set, with Grad-CAM heatmaps highlighting the tumour regions behind each prediction, plus rule-based symptom screening and automated PDF reports in a Streamlit app.",
+    tech: ["Python", "TensorFlow", "VGG16", "ResNet-50", "EfficientNetB2", "Grad-CAM", "OpenCV", "Streamlit", "NumPy"],
     github: "https://github.com/ASHRITH-SAMBARAJU/BRAIN-TUMOR-DETECTION",
     tag: "Medical imaging",
     featured: true,
     badge: "Published · IRJAEH 2025",
-    pipeline: { inputs: ["VGG16", "ResNet-50", "EfficientNetB2"], fuse: "hybrid fusion", out: "Grad-CAM" },
+    // EfficientNetB2 was the benchmark, not part of the hybrid, so it isn't drawn as an input.
+    pipeline: { inputs: ["VGG16", "ResNet-50"], fuse: "feature concat", out: "4-class · Grad-CAM" },
   },
   {
     title: "Blockchain Academic Credentials",
@@ -218,21 +223,21 @@ export const projects: Project[] = [
   },
 ];
 
+// Matches the Skills section of the resume (AWS services split into separate chips).
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "TypeScript"] },
-  { group: "Deep Learning", items: ["PyTorch", "ResNet", "YOLOv5", "DINOv2", "Transformers", "LLMs / Claude API"] },
-  { group: "Computer Vision", items: ["OpenCV", "Image classification", "Object detection", "OCR · Google Cloud Vision", "FAISS similarity search"] },
-  { group: "ML & Data", items: ["Optuna", "scikit-learn", "NumPy", "Pandas", "Matplotlib", "Unsupervised learning"] },
-  { group: "MLOps & Cloud", items: ["AWS Lambda", "ECR", "API Gateway", "S3", "EC2", "Docker", "FastAPI"] },
-  { group: "Databases", items: ["MySQL", "MongoDB Atlas", "SQLite"] },
-  { group: "Frontend", items: ["React", "HTML", "CSS", "Bootstrap", "Streamlit"] },
-  { group: "Tools", items: ["Visual Studio", "Jupyter", "Google Colab"] },
+  { group: "Programming Languages", items: ["Python", "SQL"] },
+  { group: "ML / DL Frameworks", items: ["TensorFlow", "PyTorch", "OpenCV", "YOLOv5", "ResNet", "DINOv2", "FAISS", "Optuna (HPO)"] },
+  {
+    group: "MLOps & Cloud",
+    items: ["MLflow", "Prefect", "Docker", "AWS Lambda", "ECR", "API Gateway", "S3", "EC2", "CloudFront", "FastAPI", "Experiment tracking"],
+  },
+  { group: "Data & Storage", items: ["Pandas", "NumPy", "MongoDB", "MySQL"] },
 ];
 
 export const publication = {
   title: "Automated Brain Tumor Classification Using Hybrid Deep Learning Models",
   role: "Lead Author",
-  venue: "International Research Journal of Advanced Engineering Hub (IRJAEH)",
+  venue: "International Research Journal on Advanced Engineering Hub (IRJAEH) · Vol. 3, Issue 5, May 2025, pp. 2171–2177",
   year: "2025",
   doi: "10.47392/IRJAEH.2025.0318",
   url: "https://irjaeh.com/index.php/journal/article/view/819",

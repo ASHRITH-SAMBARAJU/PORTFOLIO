@@ -46,7 +46,7 @@ const socials = [
 const tickerItems = Array.from(
   new Set(
     skills
-      .filter((s) => ["Deep Learning", "Computer Vision", "ML & Data", "MLOps & Cloud"].includes(s.group))
+      .filter((s) => ["ML / DL Frameworks", "MLOps & Cloud", "Data & Storage"].includes(s.group))
       .flatMap((s) => s.items),
   ),
 );

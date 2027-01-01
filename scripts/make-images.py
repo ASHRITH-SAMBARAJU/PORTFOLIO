@@ -74,7 +74,7 @@ def og_image(photo: Image.Image) -> None:
         fill=MUTED,
     )
 
-    stats = [("25M+", "consumers / month"), ("~200", "meter classes"), ("94%", "accuracy")]
+    stats = [("~25M", "consumer scale"), ("~200", "meter classes"), ("96%", "accuracy")]
     sx = x
     for value, cap in stats:
         d.text((sx, 440), value, font=font("segoeuib.ttf", 44), fill=TEXT)
